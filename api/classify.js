@@ -1,5 +1,5 @@
 // Vercel serverless function: optional AI second opinion using Google Gemini (free tier key from Google AI Studio).
-// Needs env var GEMINI_API_KEY. Optional: GEMINI_MODEL (default gemini-2.5-flash).
+// Needs env var GEMINI_API_KEY. Optional: GEMINI_MODEL (default gemini-3.5-flash-lite).
 // The page always runs the rules first; this adds an AI second opinion, checked before it is shown.
 const LABELS = ["A","B","C","D","E","G","S","O","N"];
 const STAGES = ["Before starting","Setup or first instalment","Running for months","Wobble moment","Exit or aftermath","Unclear"];
@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const key = process.env.GEMINI_API_KEY;
   if (!key) return res.status(501).json({ error: "AI step not configured" });
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   let text = "";
   try { text = String((req.body && req.body.text) || "").slice(0, 1500); } catch (e) {}
   if (text.trim().length < 15) return res.status(400).json({ error: "text too short" });
