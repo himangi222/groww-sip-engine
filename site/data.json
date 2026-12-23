@@ -1,0 +1,226 @@
+{
+ "n_master": 2661,
+ "n_after_dedupe": 2349,
+ "n_sip_related": 546,
+ "by_label": {
+  "A": 76,
+  "B": 204,
+  "C": 31,
+  "D": 72,
+  "E": 3,
+  "G": 73,
+  "S": 8,
+  "O": 79
+ },
+ "by_platform": {
+  "Reddit": {
+   "A": 62,
+   "B": 176,
+   "C": 29,
+   "D": 69,
+   "E": 0,
+   "G": 33,
+   "S": 5,
+   "O": 25
+  },
+  "YouTube": {
+   "A": 12,
+   "B": 26,
+   "C": 1,
+   "D": 3,
+   "E": 2,
+   "G": 38,
+   "S": 0,
+   "O": 46
+  },
+  "App Store": {
+   "A": 2,
+   "B": 2,
+   "C": 1,
+   "D": 0,
+   "E": 1,
+   "G": 2,
+   "S": 3,
+   "O": 8
+  }
+ },
+ "groww_n": 56,
+ "groww_by_label": {
+  "A": 11,
+  "B": 15,
+  "C": 6,
+  "D": 6,
+  "E": 0,
+  "G": 6,
+  "S": 3,
+  "O": 9
+ },
+ "platform_n": {
+  "Reddit": 399,
+  "YouTube": 128,
+  "App Store": 19
+ },
+ "labels": {
+  "A": "Payment failed or rejected",
+  "B": "Skip, pause, reduce or cancel",
+  "C": "Money is tight",
+  "D": "Scared by losses",
+  "E": "Moving money elsewhere",
+  "G": "Does not understand how it works",
+  "S": "Support did not help",
+  "O": "About SIPs, no stop-or-continue issue",
+  "N": "Not about SIPs"
+ },
+ "stages": {
+  "Exit or aftermath": 78,
+  "Setup or first instalment": 46,
+  "Wobble moment": 285,
+  "Before starting": 16,
+  "Running for months": 43,
+  "Unclear": 78
+ },
+ "stage_groww": {
+  "Exit or aftermath": 4,
+  "Setup or first instalment": 7,
+  "Wobble moment": 10,
+  "Before starting": 3,
+  "Running for months": 1,
+  "Unclear": 6
+ },
+ "by_stage_label": {
+  "Exit or aftermath": {
+   "A": 12,
+   "B": 34,
+   "C": 4,
+   "D": 8,
+   "E": 3,
+   "G": 15,
+   "S": 0,
+   "O": 2
+  },
+  "Setup or first instalment": {
+   "A": 17,
+   "B": 11,
+   "C": 3,
+   "D": 0,
+   "E": 0,
+   "G": 10,
+   "S": 1,
+   "O": 4
+  },
+  "Wobble moment": {
+   "A": 31,
+   "B": 159,
+   "C": 22,
+   "D": 64,
+   "E": 0,
+   "G": 5,
+   "S": 1,
+   "O": 3
+  },
+  "Before starting": {
+   "A": 0,
+   "B": 0,
+   "C": 0,
+   "D": 0,
+   "E": 0,
+   "G": 2,
+   "S": 0,
+   "O": 14
+  },
+  "Running for months": {
+   "A": 4,
+   "B": 0,
+   "C": 1,
+   "D": 0,
+   "E": 0,
+   "G": 18,
+   "S": 3,
+   "O": 17
+  }
+ },
+ "cues": {
+  "Income or job stability": 97,
+  "Age or life stage": 56,
+  "Who influenced them": 112,
+  "Source of money": 82,
+  "Checks the app or returns": 204,
+  "Why they started": 144,
+  "Outside the app when unsure": 121
+ },
+ "cues_groww": {
+  "Income or job stability": 2,
+  "Age or life stage": 1,
+  "Who influenced them": 9,
+  "Source of money": 5,
+  "Checks the app or returns": 10,
+  "Why they started": 9,
+  "Outside the app when unsure": 14
+ },
+ "opps": [
+  {
+   "k": "B",
+   "name": "Skip, pause, reduce or cancel",
+   "reach": 204,
+   "reach_groww": 15,
+   "sev": 4,
+   "fit": 5,
+   "score": 93.0
+  },
+  {
+   "k": "A",
+   "name": "Payment failed or rejected",
+   "reach": 76,
+   "reach_groww": 11,
+   "sev": 5,
+   "fit": 5,
+   "score": 74.9
+  },
+  {
+   "k": "G",
+   "name": "Does not understand how it works",
+   "reach": 73,
+   "reach_groww": 6,
+   "sev": 3,
+   "fit": 4,
+   "score": 55.3
+  },
+  {
+   "k": "C",
+   "name": "Money is tight",
+   "reach": 31,
+   "reach_groww": 6,
+   "sev": 4,
+   "fit": 4,
+   "score": 54.1
+  },
+  {
+   "k": "D",
+   "name": "Scared by losses",
+   "reach": 72,
+   "reach_groww": 6,
+   "sev": 3,
+   "fit": 3,
+   "score": 50.1
+  },
+  {
+   "k": "S",
+   "name": "Support did not help",
+   "reach": 8,
+   "reach_groww": 3,
+   "sev": 4,
+   "fit": 4,
+   "score": 49.6
+  },
+  {
+   "k": "E",
+   "name": "Moving money elsewhere",
+   "reach": 3,
+   "reach_groww": 0,
+   "sev": 2,
+   "fit": 2,
+   "score": 24.6
+  }
+ ],
+ "formula": "score = 100 x (0.40 x reach / largest reach + 0.35 x severity / 5 + 0.25 x fit / 5)"
+}

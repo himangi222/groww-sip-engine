@@ -1,0 +1,202 @@
+{
+ "survey": {
+  "n_records": 29,
+  "n_consent": 28,
+  "n_started": 24,
+  "charts": [
+   {
+    "q": "What is happening with your first SIP now? (started, n=24)",
+    "rows": [
+     [
+      "Still running, money goes in every month",
+      15
+     ],
+     [
+      "Stopped it",
+      5
+     ],
+     [
+      "Running, but skipped some months",
+      4
+     ]
+    ]
+   },
+   {
+    "q": "Ever thought about stopping or pausing? (started, n=24)",
+    "rows": [
+     [
+      "Never",
+      14
+     ],
+     [
+      "Once or twice",
+      6
+     ],
+     [
+      "Yes, many times",
+      4
+     ]
+    ]
+   },
+   {
+    "q": "Which app did you start on? (n=24)",
+    "rows": [
+     [
+      "Groww",
+      9
+     ],
+     [
+      "Through an agent or advisor",
+      7
+     ],
+     [
+      "Bank app or fund house site",
+      3
+     ],
+     [
+      "Other apps or not sure",
+      5
+     ]
+    ]
+   },
+   {
+    "q": "How soon did you expect a good return? (n=24)",
+    "rows": [
+     [
+      "Did not think about it",
+      8
+     ],
+     [
+      "Within a year",
+      6
+     ],
+     [
+      "Within a few months",
+      4
+     ],
+     [
+      "In 1 to 3 years",
+      3
+     ],
+     [
+      "In 5 years or more",
+      3
+     ]
+    ]
+   },
+   {
+    "q": "How often do you check your SIP? (n=24)",
+    "rows": [
+     [
+      "A few times a week",
+      8
+     ],
+     [
+      "About once a month",
+      6
+     ],
+     [
+      "Every day",
+      5
+     ],
+     [
+      "Rarely or never",
+      5
+     ]
+    ]
+   }
+  ],
+  "considered": {
+   "n": 10,
+   "why": [
+    [
+     "The profit looked too small",
+     5
+    ],
+    [
+     "I needed the money for something else",
+     5
+    ],
+    [
+     "It was showing a loss",
+     3
+    ],
+    [
+     "Other funds seemed to be doing better",
+     3
+    ],
+    [
+     "News about the market falling",
+     2
+    ]
+   ],
+   "did": [
+    [
+     "Searched on Google",
+     6
+    ],
+    [
+     "Asked friends",
+     4
+    ],
+    [
+     "Asked family",
+     3
+    ],
+    [
+     "Nothing or did not look into it",
+     3
+    ]
+   ]
+  }
+ },
+ "interviews": [
+  [
+   "P1",
+   "Smooth digital SIP experience; routine use",
+   "Contrast case",
+   "Unknown"
+  ],
+  [
+   "P2",
+   "Higher financial needs; stopped, reduced or paused some SIPs; relies on an agent; worried about negative XIRR",
+   "Cash flow; agent dependence; performance worry",
+   "May have a longer history"
+  ],
+  [
+   "P3",
+   "Job uncertainty led to pauses, later resumed; wanted simpler explanations of funds",
+   "Income uncertainty; pause and resume; plain language",
+   "Longer SIP history"
+  ],
+  [
+   "P4",
+   "Long-term investor who rarely monitors",
+   "Low monitoring",
+   "Unknown"
+  ],
+  [
+   "P5",
+   "Insufficient balance caused a failed debit; contacted an agent; reported bounce charges; next month debited normally",
+   "Failed debit; charge confusion; not a permanent stop",
+   "Longer SIP history"
+  ]
+ ],
+ "fixes": [
+  [
+   "H10",
+   "Human: support did not help. First rules: payment failed.",
+   "“SIP activation not working” addressed to the app team. Added support wording ahead of payment rules."
+  ],
+  [
+   "H11",
+   "Human: confused about charges. First rules: skip or cancel.",
+   "A Hinglish question about a penalty if the SIP is cancelled. Questions about charges now go to confusion."
+  ],
+  [
+   "H18",
+   "Human: scared by losses. Corrected rules: skip or cancel.",
+   "A reply to a scared investor that contains both 'continue' and 'stop'. Still a known miss."
+  ]
+ ]
+}

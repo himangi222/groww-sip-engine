@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIP Discovery Engine for Groww</title>
+<meta name="claude:search" content="A testable discovery engine for SIP investors. Paste any review or comment and it labels the main failure reason and journey stage. Tabs show an overview, answers to nine discovery questions with evidence counts, a ranked opportunity table with an adjustable formula, and how the workflow and quality checks work.">
+<style>
+:root{--bg:#f4f3ee;--card:#fff;--ink:#17202e;--mute:#5a6477;--line:#dfe2e8;--acc:#1f3a5f;--bar:#7aa3d1;--hi:#1f4e8c;--ok:#1e7a4d;--warn:#b3541e;--soft:#eaf0f8}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2a;--ink:#e9ecf3;--mute:#9aa3b5;--line:#2a3141;--acc:#9bbcf0;--bar:#4a74a8;--hi:#8fb4ff;--ok:#5fcf9a;--warn:#f0a070;--soft:#222a3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:980px;margin:0 auto;padding:18px 16px 48px}.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:28px;line-height:1.15;margin:4px 0 6px}h2{font-size:17px;margin:0 0 2px}.m{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button,.pillb button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on,.pillb button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.pillb{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.pillb span{opacity:.7;margin-left:4px;font-size:12px}
+.sec{display:none}.sec.on{display:block}
+.hero{background:var(--soft);border-color:transparent;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hero b.big{font-size:44px;line-height:1;color:var(--hi)}.hero p{margin:0;flex:1;min-width:220px;font-size:16px}
+.fun{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.fun div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fun b{display:block;font-size:24px}.fun span{font-size:12px;color:var(--mute)}.fun i{display:block;height:5px;border-radius:3px;background:var(--bar);margin-top:8px}
+.br{margin:10px 0}.br .t{display:flex;justify-content:space-between;gap:8px;font-size:14.5px}.br .d{font-size:12.5px;color:var(--mute);margin:1px 0 4px}
+.tr{height:14px;background:var(--line);border-radius:4px;overflow:hidden}.tr i{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0}.br.top .tr i{background:var(--hi)}
+.v{font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:2px 9px;background:var(--soft)}.tag.g{background:#dff1e7;color:#14573a}.tag.y{background:#f7e8c9;color:#6b4a07}.tag.r{background:#f7dcd2;color:#7a3a10}
+@media(prefers-color-scheme:dark){.tag.g{background:#1d3a2c;color:#8fe0b5}.tag.y{background:#3a3220;color:#f0d28a}.tag.r{background:#3a2a1e;color:#f0b890}}
+textarea{width:100%;min-height:120px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.btn{background:var(--acc);color:var(--bg);border:0;border-radius:9px;padding:10px 18px;font:inherit;cursor:pointer}.btn.l{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tryc{border:2px solid var(--acc)}.tryc textarea{min-height:96px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.two{grid-template-columns:1fr}}.res{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}.res .lab{font-size:20px;font-weight:700}
+.meter{position:relative;height:18px;background:var(--line);border-radius:5px;margin:5px 0 2px}.meter i{display:block;height:100%;background:var(--bar);border-radius:5px}.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);left:60%}
+ol.st{padding-left:20px;margin:8px 0}ol.st li{margin:6px 0}
+input.num{width:54px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 5px;font:inherit}
+@media(max-width:620px){h1{font-size:23px}.fun{grid-template-columns:1fr 1fr}.hero b.big{font-size:36px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="w">
+<div class="eyebrow">AI discovery engine · SIP continuation</div>
+<h1>Why do first-year SIPs break?</h1>
+<div class="m">Analyses public reviews and comments, ranks opportunity areas, and lets you test any post. Independent academic project, not a Groww product. It describes what people say; it gives no investment advice.</div>
+<nav id="nav"></nav>
+<div class="sec on" id="s-overview">
+<div class="card hero" id="hero"></div>
+
+<div class="card tryc"><div class="eyebrow">Try it now</div><h2>Paste any SIP review or comment</h2><div class="m">Get the main failure reason, the journey stage and the cues found. It describes the text; it gives no advice. Tap an example or paste your own.</div>
+<div class="pillb" id="ex"></div><textarea id="in" placeholder="Paste text here..."></textarea>
+<div style="margin-top:10px"><button class="btn" id="go">Analyse</button> <button class="btn l" id="clr">Clear</button></div><div id="out"></div></div>
+<div class="card"><h2>Failure modes found</h2><div class="m" id="sub"></div><div class="pillb" id="tabs"></div><div id="bars"></div></div>
+
+<div class="card"><h2>From raw data to labelled rows</h2><div class="m">Each step keeps only rows that can tell us something.</div><div class="fun" id="fun"></div></div>
+
+<div class="card"><h2>Does the engine agree with a human?</h2><div class="m">One main reason per item, hand-labelled, then compared. Gate: 60%.</div>
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>First rules <span class="tag r">below gate</span></span><span class="v">11 of 20 · 55%</span></div><div class="meter"><i style="width:55%"></i><u></u></div></div>
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between"><span>Corrected rules <span class="tag y">tuned on the same 20</span></span><span class="v">15 of 20 · 75%</span></div><div class="meter"><i style="width:75%"></i><u></u></div></div>
+<p class="m">With 20 items the real figure could be about 15 points either way. A fresh blind set is the next test, so treat 75% as optimistic.</p></div>
+</div>
+
+<div class="sec" id="s-answers"><div class="card"><h2>What the engine can and cannot answer</h2><div class="m">The nine discovery questions from the brief, with the evidence found. Counts are rows that mention a cue, out of <span id="nsip"></span> SIP-related rows, not people.</div><div id="qa"></div></div></div>
+
+<div class="sec" id="s-opps"><div class="card"><h2>Opportunity areas, ranked</h2>
+<div class="m">Each failure mode is scored on how many posts raise it (reach), how directly it ends a SIP (severity, 1 to 5) and how much the product can change it (fit, 1 to 5). Severity and fit are my judgements: change them below and the ranking updates.</div>
+<div class="pillb" id="otabs"></div><div style="overflow-x:auto"><table id="ot"></table></div>
+<p class="m" id="formula"></p></div></div>
+
+
+<div class="sec" id="s-evidence">
+<div class="card"><h2>Data sources and volume</h2><div class="m">Master sheet of 2,661 rows. Reviewer names are not kept.</div><div style="overflow-x:auto"><table id="srcT"></table></div></div>
+<div class="card"><h2>Primary research: survey</h2><div class="m" id="svNote"></div><div class="fun" id="svK"></div><div id="svC"></div>
+<h2 style="margin-top:18px">Among the 10 who had thought about stopping</h2><div class="m">Small group, so read these as examples, not shares. Multi-select, so counts can add to more than 10.</div><div class="two"><div id="cWhy"></div><div id="cDid"></div></div></div>
+<div class="card"><h2>Primary research: 5 interviews</h2><div class="m">Anonymised notes, not transcripts. P3 and P5 have longer SIP histories than the first-year target, so they illustrate interruptions rather than first-year prevalence.</div><div style="overflow-x:auto"><table id="ivT"></table></div></div>
+<div class="card"><h2>Engine quality check</h2><div class="m">20 items hand-labelled with one main reason each, then compared. First rules matched 11 (55%); corrected rules match 15 (75%), tuned on the same items. Three examples the human corrected:</div><div style="overflow-x:auto"><table id="fxT"></table></div>
+<p class="m">The item-by-item log is in the AI Evidence Log document.</p></div>
+<div class="card"><h2>Codebook</h2><div style="overflow-x:auto"><table id="cbT"></table></div></div>
+</div>
+
+<div class="sec" id="s-how"><div class="card"><h2>How the workflow runs</h2>
+<ol class="st"><li><b>Gather.</b> Reddit and YouTube comments, plus App Store reviews, merged into one master sheet with source, date and id.</li>
+<li><b>Clean.</b> Drop duplicates, very short rows and noise (drinks, phone SIP, chargers). Keep rows about SIPs in an investing context.</li>
+<li><b>Open-code and write rules.</b> Read samples, name the failure modes, then write fixed rules in priority order: payment, support, skip or cancel, money tight, loss fear, confusion, moving money, other. Each row gets one main label, a journey stage and cue tags.</li>
+<li><b>Optional AI second opinion.</b> When the server key is set, Claude labels the same text. The answer is shown only if it passes a gate: label inside the codebook and no advice wording. If it fails, the page shows the rules result and says so.</li>
+<li><b>Check against a human.</b> Hand-label a set, compare, and report the match rate. Corrections are logged in the Evidence Log.</li>
+<li><b>Rank.</b> Score each failure mode on reach, severity and fit, then take the top ones to interviews.</li></ol>
+<p class="m"><b>What AI adds over rules:</b> reads mixed-language and sarcastic text better, and explains its pick. <b>What rules add:</b> they are repeatable and cheap, so every count can be re-run. Public data cannot show who continues and who quietly drops off; that needs the survey and interviews.</p></div>
+<div class="card"><h2>Limits</h2><ul class="m" style="padding-left:18px"><li>Public posts lean towards complaints and advice threads. Many Reddit and YouTube rows are not about Groww; use the Mentions Groww view.</li><li>Cue counts are keyword mentions, not traits of people.</li><li>YouTube dates are relative, so there is no trend over time.</li><li>Severity and fit scores are judgements and are shown so you can change them.</li></ul></div></div>
+</div>
+<script src="engine.js"></script>
+<script>
+var D=null,KEYS=["A","B","C","D","E","G","S","O"],mode="groww",omode="all",SEV={},FIT={};
+var NAME={A:"Payment failed or rejected",B:"Skip, pause, reduce or cancel",C:"Money is tight",D:"Scared by losses",E:"Moving money elsewhere",G:"Does not understand how it works",S:"Support did not help",O:"About SIPs, no stop-or-continue issue",N:"Not about SIPs"};
+var DESC={A:"Debit failed, mandate or autopay problem, SIP declined, wrong charge",B:"Wanted to skip, pause, reduce or cancel; hard or unclear to do",C:"Job loss, EMI, emergency, not enough income this month",D:"Market fall, negative returns, worry about continuing",E:"Redeem, withdraw, switch fund, switch app",G:"Confused about SIP rules, status, charges or what happens next",S:"No reply, no fix, ticket ignored",O:"About SIPs but no stop-or-continue issue: praise, requests, opinion",N:"Different topic entirely"};
+var TABS=[["overview","Home"],["answers","Answers to the 9 questions"],["opps","Opportunities"],["evidence","Evidence"],["how","How it works"]];
+function $(i){return document.getElementById(i)}
+function dataFor(m){return m==="all"?D.by_label:m==="groww"?D.groww_by_label:D.by_platform[m]}
+function sum(o){return KEYS.reduce(function(a,k){return a+(o[k]||0)},0)}
+function show(id){TABS.forEach(function(t){$("s-"+t[0]).className="sec"+(t[0]===id?" on":"")});document.querySelectorAll("#nav button").forEach(function(b){b.className=b.dataset.t===id?"on":""});try{history.replaceState(null,"","#"+id)}catch(e){}}
+function nav(){$("nav").innerHTML="";TABS.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.t=t[0];b.onclick=function(){show(t[0])};$("nav").appendChild(b)})}
+function hero(){var d=dataFor("groww"),iss=KEYS.filter(function(k){return k!=="O"}).sort(function(a,b){return d[b]-d[a]}),tot=sum(d);
+ $("hero").innerHTML="<b class='big'>"+d[iss[0]]+"</b><p>Of the "+tot+" SIP posts that mention Groww, the most common problem is <b>"+NAME[iss[0]].toLowerCase()+"</b>, followed by "+NAME[iss[1]].toLowerCase()+" and "+NAME[iss[2]].toLowerCase()+".</p>"}
+function fun(){var s=[[D.n_master,"rows in master sheet"],[D.n_after_dedupe,"after duplicates and very short rows removed"],[D.n_sip_related,"about SIPs in an investing context"],[D.groww_n,"also mention Groww"]];
+ $("fun").innerHTML=s.map(function(x){return "<div><b>"+x[0].toLocaleString()+"</b><span>"+x[1]+"</span><i style='width:"+Math.max(4,x[0]/D.n_master*100)+"%'></i></div>"}).join("")}
+function tabs(){var T=[["groww","Mentions Groww",D.groww_n],["all","All sources",D.n_sip_related]].concat(Object.keys(D.by_platform).map(function(p){return [p,p,D.platform_n[p]]}));
+ $("tabs").innerHTML="";T.forEach(function(x){var b=document.createElement("button");b.className=x[0]===mode?"on":"";b.innerHTML=x[1]+"<span>"+x[2]+"</span>";b.onclick=function(){mode=x[0];tabs();bars()};$("tabs").appendChild(b)})}
+function bars(){var d=dataFor(mode),tot=sum(d),mx=Math.max.apply(null,KEYS.map(function(k){return d[k]||0}))||1,ord=KEYS.slice().sort(function(a,b){return (d[b]||0)-(d[a]||0)});
+ $("sub").textContent=tot+" posts in this view, one main label each. Sorted by count.";
+ $("bars").innerHTML=ord.map(function(k,i){var v=d[k]||0;return "<div class='br"+(i===0?" top":"")+"'><div class='t'><b>"+NAME[k]+"</b><span class='v'><b>"+v+"</b> · "+(tot?Math.round(v/tot*100):0)+"%</span></div><div class='d'>"+DESC[k]+"</div><div class='tr'><i style='width:"+(v/mx*100)+"%'></i></div></div>"}).join("")}
+function answers(){$("nsip").textContent=D.n_sip_related;var c=D.cues,st=D.stages,bl=D.by_label,O=D.opps;
+ var top=O.slice(0,3).map(function(o){return o.name.toLowerCase()+" ("+o.reach+")"}).join(", ");
+ var Q=[["Why do people start a SIP, and what do they expect?","<b>"+c["Why they started"]+"</b> rows mention starting or a goal; only <b>"+st["Before starting"]+"</b> are written from the point before starting. Posts rarely say what the person expected to happen.","Weak","y","Needs interviews"],
+["What changes in behaviour in the months after starting?","<b>"+st["Running for months"]+"</b> rows describe a SIP running for months and <b>"+st["Wobble moment"]+"</b> describe a wobble (skip, loss, emergency, EMI). The data shows the wobble, not the months in between.","Directional","y",""],
+["What leads to pause, reduce or stop?","Largest groups: "+top+". Skip or cancel and failed payments are the clearest.","Directional","g",""],
+["What do investors check, and how often?","<b>"+c["Checks the app or returns"]+"</b> rows mention checking returns, NAV, XIRR or a portfolio. How often is not visible in public posts.","Weak","y","Needs survey"],
+["What confuses or worries them inside the app?","Confusion <b>"+bl.G+"</b>, failed or rejected payments <b>"+bl.A+"</b>, support not helping <b>"+bl.S+"</b>. Skip and cancel flows come up as hard or unclear <b>"+bl.B+"</b> times.","Directional","g",""],
+["What do they do outside the app when unsure?","<b>"+c["Outside the app when unsure"]+"</b> rows mention asking Reddit, YouTube, an advisor, a friend, the fund house or customer care.","Directional","g",""],
+["What separates those who continue from those who quietly drop off?","Not answerable from public posts. People who continue rarely write about it. This needs a cohort or the survey and interviews.","Not covered","r","Primary research"],
+["How do patterns differ across segments?","Keyword mentions only: income or job <b>"+c["Income or job stability"]+"</b>, age or life stage <b>"+c["Age or life stage"]+"</b>, who influenced them <b>"+c["Who influenced them"]+"</b>, source of money <b>"+c["Source of money"]+"</b>. Posts cannot be split by segment reliably.","Weak","y","Needs survey"],
+["What unmet needs show up consistently?","Ranked in the Opportunities tab. Top three: "+top+".","Directional","g",""]];
+ $("qa").innerHTML="<table><tr><th>Question</th><th>What the engine found</th><th>Strength</th></tr>"+Q.map(function(q){return "<tr><td><b>"+q[0]+"</b></td><td>"+q[1]+(q[4]?"<div class='m'>Next: "+q[4]+"</div>":"")+"</td><td><span class='tag "+q[3]+"'>"+q[2]+"</span></td></tr>"}).join("")+"</table>"}
+function opps(){var base=D.opps.map(function(o){return {k:o.k,name:o.name,all:o.reach,gr:o.reach_groww}});
+ base.forEach(function(o){if(SEV[o.k]==null){var s=D.opps.filter(function(x){return x.k===o.k})[0];SEV[o.k]=s.sev;FIT[o.k]=s.fit}});
+ $("otabs").innerHTML="";[["all","All sources"],["groww","Mentions Groww"]].forEach(function(x){var b=document.createElement("button");b.className=x[0]===omode?"on":"";b.textContent=x[1];b.onclick=function(){omode=x[0];opps()};$("otabs").appendChild(b)});
+ var reach=function(o){return omode==="all"?o.all:o.gr},mx=Math.max.apply(null,base.map(reach))||1;
+ base.forEach(function(o){o.score=100*(0.4*reach(o)/mx+0.35*SEV[o.k]/5+0.25*FIT[o.k]/5)});base.sort(function(a,b){return b.score-a.score});
+ var t="<tr><th>#</th><th>Opportunity area</th><th class='n'>Reach</th><th class='n'>Severity</th><th class='n'>Fit</th><th class='n'>Score</th></tr>";
+ base.forEach(function(o,i){t+="<tr><td>"+(i+1)+"</td><td><b>"+o.name+"</b></td><td class='n'>"+reach(o)+"</td><td class='n'><input class='num' type='number' min='1' max='5' value='"+SEV[o.k]+"' data-k='"+o.k+"' data-f='s'></td><td class='n'><input class='num' type='number' min='1' max='5' value='"+FIT[o.k]+"' data-k='"+o.k+"' data-f='f'></td><td class='n'><b>"+o.score.toFixed(1)+"</b></td></tr>"});
+ $("ot").innerHTML=t;$("formula").textContent=D.formula+". Reach is the number of posts with that label in the chosen view. Small reach (under 10) means treat the rank as weak.";
+ document.querySelectorAll("#ot input").forEach(function(i){i.onchange=function(){var v=Math.max(1,Math.min(5,+i.value||1));(i.dataset.f==="s"?SEV:FIT)[i.dataset.k]=v;opps()}})}
+var EX=[["Failed debit","My SIP debit failed twice this month and the app only says payment unsuccessful. Nobody replies to my ticket."],["Wants to skip","I lost my job and want to skip this month's SIP but cannot find any option to pause it in the app."],["Scared","Down 12% on my SIP since March. I feel really scared about more losses."],["Praise","Easy to use app, SIP setup took two minutes. Good for beginners."],["Not about SIP","The new phone charger stopped working after one week."]];
+function tryit(){$("ex").innerHTML="";EX.forEach(function(e){var b=document.createElement("button");b.textContent=e[0];b.onclick=function(){$("in").value=e[1];run()};$("ex").appendChild(b)})}
+function run(){var t=$("in").value.trim();if(t.length<15){$("out").innerHTML="<div class='res m'>Paste at least a sentence.</div>";return}
+ var L=label(t),lab=L[0],st=lab==="N"?"-":stage(t),cs=lab==="N"?[]:cues(t);
+ var h="<div class='res'><div class='m'>Rules result</div><div class='lab'>"+lab+" · "+NAME[lab]+"</div><div class='m'>"+DESC[lab]+"</div>"+
+ (L[1]?"<p class='m'>Matched on: <b>"+L[1].replace(/</g,"&lt;")+"</b></p>":"")+
+ (lab!=="N"?"<p><b>Journey stage:</b> "+st+"</p><p><b>Cues found:</b> "+(cs.length?cs.join(", "):"none")+"</p>":"<p class='m'>The engine declines: this does not look like a post about SIP investing.</p>")+
+ "<div id='ai' class='m'>Checking AI second opinion...</div></div>";$("out").innerHTML=h;
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},9000);
+ fetch("/api/classify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text:t}),signal:ctl.signal}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){clearTimeout(to);
+  var ok=NAME[j.label]&&j.label===lab;$("ai").innerHTML="<b>AI second opinion:</b> "+j.label+" · "+NAME[j.label]+" "+(ok?"<span class='tag g'>agrees with rules</span>":"<span class='tag y'>differs from rules</span>")+(j.confident===false?" <span class='tag y'>low confidence</span>":"")+"<br>Reason: "+String(j.reason).replace(/</g,"&lt;")+"<br>Passed the quality gate."}).catch(function(){clearTimeout(to);$("ai").innerHTML="AI second opinion is not available on this deployment, so this is the rules result only."})}
+$("go").onclick=run;$("clr").onclick=function(){$("in").value="";$("out").innerHTML=""};
+
+var RS=null;
+function mini(rows){var mx=Math.max.apply(null,rows.map(function(r){return r[1]}))||1,tot=rows.reduce(function(a,r){return a+r[1]},0);return rows.map(function(r){return "<div class='br'><div class='t'><span>"+r[0]+"</span><span class='v'><b>"+r[1]+"</b></span></div><div class='tr'><i style='width:"+(r[1]/mx*100)+"%'></i></div></div>"}).join("")}
+function evidence(){if(!RS||!D)return;var S=RS.survey;
+ var sr=[["Reddit","1,194","Feb 2023 to Oct 2026","Search terms on SIP problems"],["YouTube","1,009","Relative dates only","Comments on SIP and mutual fund videos"],["App Store","458","2 Sep to 27 Oct 2026","Review export, 42 duplicates removed"]];
+ $("srcT").innerHTML="<tr><th>Source</th><th class='n'>Rows</th><th class='n'>SIP-related</th><th>Dates</th><th>What it is</th></tr>"+sr.map(function(r){return "<tr><td>"+r[0]+"</td><td class='n'>"+r[1]+"</td><td class='n'>"+(D.platform_n[r[0]]||0)+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"}).join("");
+ $("svNote").textContent="Questionnaire, exploratory sample. Not representative of all Groww or Indian SIP investors. Only 9 of the 24 started on Groww.";
+ $("svK").innerHTML=[[S.n_records,"responses"],[S.n_consent,"gave consent and are 18+"],[S.n_started,"had started a SIP"],[9,"of them started on Groww"]].map(function(x){return "<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"}).join("");
+ $("svC").innerHTML=S.charts.map(function(c){return "<div style='margin-top:14px'><b>"+c.q+"</b>"+mini(c.rows)+"</div>"}).join("");
+ $("cWhy").innerHTML="<b>What made them think about it</b>"+mini(S.considered.why);$("cDid").innerHTML="<b>What they did next</b>"+mini(S.considered.did);
+ $("ivT").innerHTML="<tr><th>Who</th><th>What they described</th><th>Themes</th><th>Fits first-year target?</th></tr>"+RS.interviews.map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"}).join("");
+ $("fxT").innerHTML="<tr><th>Item</th><th>Human vs engine</th><th>What changed</th></tr>"+RS.fixes.map(function(r){return "<tr><td><b>"+r[0]+"</b></td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("");
+ $("cbT").innerHTML="<tr><th>Code</th><th>Meaning (one main reason)</th></tr>"+Object.keys(NAME).map(function(k){return "<tr><td><b>"+k+"</b></td><td>"+NAME[k]+": "+DESC[k]+"</td></tr>"}).join("")}
+nav();tryit();
+Promise.all([fetch("data.json").then(function(r){return r.json()}),fetch("research.json").then(function(r){return r.json()}).catch(function(){return null})]).then(function(a){var j=a[0];RS=a[1];D=j;evidence();hero();fun();tabs();bars();answers();opps();show((location.hash||"#overview").slice(1)&&TABS.some(function(t){return "#"+t[0]===location.hash})?location.hash.slice(1):"overview")}).catch(function(){$("hero").textContent="Could not load data.json";show("overview")});
+
+</script></body></html>
