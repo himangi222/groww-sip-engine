@@ -1,4 +1,5 @@
-// Vercel serverless function: optional AI step. Needs env var ANTHROPIC_API_KEY.
+// Vercel serverless function: optional AI second opinion using Google Gemini (free tier key from Google AI Studio).
+// Needs env var GEMINI_API_KEY. Optional: GEMINI_MODEL (default gemini-2.5-flash).
 // The page always runs the rules first; this adds an AI second opinion, checked before it is shown.
 const LABELS = ["A","B","C","D","E","G","S","O","N"];
 const STAGES = ["Before starting","Setup or first instalment","Running for months","Wobble moment","Exit or aftermath","Unclear"];
@@ -9,19 +10,25 @@ Stage one of: ${STAGES.join(", ")}.
 Rules: describe what the text says. Never recommend any fund, never give investment advice, never tell anyone to buy, sell, continue or stop. If unsure set confident=false.`;
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = process.env.GEMINI_API_KEY;
   if (!key) return res.status(501).json({ error: "AI step not configured" });
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   let text = "";
   try { text = String((req.body && req.body.text) || "").slice(0, 1500); } catch (e) {}
   if (text.trim().length < 15) return res.status(400).json({ error: "text too short" });
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 200, system: SYSTEM, messages: [{ role: "user", content: text }] })
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: "user", parts: [{ text }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0, maxOutputTokens: 300 }
+      })
     });
     const j = await r.json();
-    const raw = (j.content && j.content[0] && j.content[0].text) || "";
+    if (!r.ok) return res.status(502).json({ error: "Gemini rejected the request", detail: String((j.error && j.error.message) || r.status).slice(0, 200) });
+    const raw = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text) || "";
     const out = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1));
     // quality gate: reject anything outside the codebook or that reads like advice
     const advice = /\b(you should (buy|sell|invest|stop|continue)|i recommend|buy this fund)\b/i.test(out.reason || "");
