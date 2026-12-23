@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIP Continuity Navigator</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--navy:#0b1f3a;--navy2:#13335c;--teal:#0f8a7a;--tealb:#12a593;--mint:#e3f6f1;--amber:#e0a020;--amb:#fff3d6;--red:#d05050;--redb:#fde8e8;--blue:#3a6fd8;--ink:#12243f;--mut:#56677f;--ln:#dde6ee;--bg:#f6faf9}
+body{margin:0;font:16px/1.6 "DM Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.top{background:var(--navy);color:#fff;font-size:13.5px;padding:8px 16px;text-align:center}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav>div{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--navy);margin-right:auto;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+.nav a.l{color:var(--mut);text-decoration:none;font-size:15px}.nav a.l:hover{color:var(--navy)}
+.askb{background:linear-gradient(135deg,var(--teal),var(--tealb));color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(15,138,122,.35)}
+@media(max-width:760px){.nav a.l{display:none}}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{background:radial-gradient(900px 400px at 85% 0,#d9f3ec 0,transparent 60%),var(--bg);padding:44px 0 36px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}@media(max-width:860px){.hero .w{grid-template-columns:1fr}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.06;margin:10px 0 14px;color:var(--navy);letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:6px 0 8px;color:var(--navy);letter-spacing:-.01em}h3{font-size:19px;margin:22px 0 8px;color:var(--navy)}h4{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.lead{color:var(--mut);font-size:18px;margin:0 0 18px}.sm{font-size:14px;color:var(--mut)}
+.cta{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;box-shadow:0 10px 24px rgba(15,138,122,.32)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 10px}.pills b{font-size:14px}.pills span{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;color:var(--mut)}
+.well{font-size:15px;font-weight:600;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 14px}.stat b{display:block;font-size:26px;color:var(--navy);line-height:1.1}.stat span{font-size:13px;color:var(--mut)}
+.dark{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:26px;padding:34px;margin:10px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;box-shadow:0 20px 50px rgba(11,31,58,.25)}@media(max-width:860px){.dark{grid-template-columns:1fr;padding:22px}}
+.dark h2{color:#fff}.dark p{color:#c6d3e6}.dark label{color:#fff;font-weight:600}.dark .eyebrow{color:#5fe0cb}.dark ul{list-style:none;padding:0}.dark li{margin:6px 0;color:#dbe6f5}.dark li:before{content:"\2713  ";color:#5fe0cb;font-weight:700}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;border:1px solid #9fb2c8;border-radius:14px;resize:vertical;color:var(--ink)}
+input,select{font:inherit;padding:10px;border:1px solid #9fb2c8;border-radius:12px;width:100%;background:#fff;color:var(--ink)}
+label{font-size:14px;color:var(--mut);display:block;margin-bottom:3px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:10px;width:auto}
+.dark .btn{width:100%}.btn:hover{background:#0c776a}.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);margin-left:0}.btn.sm2{padding:7px 14px;font-size:14px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #b6c6d8;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.dark .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#e8f0fb;font-size:14px}.dark .chip:hover{background:rgba(255,255,255,.18)}
+.chip:hover{background:var(--mint)}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip.on:before{content:"\2713  "}
+.sec{padding-top:46px;padding-bottom:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}@media(max-width:760px){.paths,.tiles,.g3,.g2{grid-template-columns:1fr!important}}
+.path{text-align:left;background:#fff;border:1px solid var(--ln);border-top:5px solid var(--teal);border-radius:20px;padding:22px;cursor:pointer;font:inherit;color:var(--ink);transition:.2s;box-shadow:0 6px 20px rgba(11,31,58,.06)}
+.path:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,31,58,.14)}.path.p2{border-top-color:var(--amber)}
+.path .no{float:right;color:#9fb0c4;font-weight:700}.path .ic{width:48px;height:48px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:12px}.p2 .ic{background:var(--amb)}
+.path h3{margin:0 0 4px;font-size:22px}.path .sub{font-weight:700;color:var(--teal);margin-bottom:6px}.p2 .sub{color:#a8710b}.path p{margin:6px 0;color:var(--mut)}
+.path .tg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.path .tg span{background:var(--mint);color:#0a5f54;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}.p2 .tg span{background:var(--amb);color:#7a5200}
+.go{font-weight:700;color:var(--navy)}
+.tile{text-align:left;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:#fff}.tile:hover{background:rgba(255,255,255,.2)}.tile b{display:block}.tile span{font-size:13.5px;color:#c6d3e6}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 6px 18px rgba(11,31,58,.05)}
+.mod{padding-top:26px;padding-bottom:40px}.modhead{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:22px 26px;margin-bottom:14px}.modhead h2{color:#fff;margin:0}.modhead p{color:#c6d3e6;margin:6px 0 0}
+.back{background:none;border:0;color:var(--navy);font:inherit;font-weight:700;cursor:pointer;padding:0;margin:0 0 12px}
+.step{display:flex;gap:10px;align-items:center;margin:18px 0 6px}.step b{background:var(--teal);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}.step span{font-weight:700;color:var(--navy);font-size:17px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin:12px 0}
+.box.num{border-left:6px solid var(--blue);background:#f3f7ff}.box.warn{border-left:6px solid var(--amber);background:var(--amb)}.box.red{border-left:6px solid var(--red);background:var(--redb)}.box.ok{border-left:6px solid var(--teal);background:var(--mint)}
+.box ul{margin:6px 0;padding-left:20px}.box p{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #e3ebf3;padding:8px 6px;text-align:left}th{color:var(--navy);font-size:13.5px}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:8px 0}
+.opt{background:#fff;border:1.5px solid var(--ln);border-radius:18px;padding:16px;display:flex;flex-direction:column;transition:.15s}
+.opt[data-side=leave]{border-top:4px solid var(--amber)}.opt[data-side=keep]{border-top:4px solid var(--teal)}
+.opt.pick{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,138,122,.25);background:#f4fcfa}
+.opt p{margin:5px 0;font-size:14.5px}.opt .k{font-weight:700;color:var(--navy)}.opt label.lean{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600;margin-top:10px;cursor:pointer}.opt label.lean input{width:auto}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px;border:1px solid var(--amber);background:var(--amb);color:#6b4700;align-self:flex-start}.tag.g{border-color:var(--teal);background:var(--mint);color:#0a5f54}
+.strip{display:flex;gap:3px;margin:6px 0 2px}.strip i{display:block;width:100%;height:24px;border:1.5px solid var(--navy);border-radius:5px;position:relative;overflow:hidden;background:#fff}
+.strip i.f{background:var(--navy)}.strip i.h:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--navy)}.strip i.e{border-style:dashed;border-color:#93a5bb}
+.lg{font-size:12.5px;color:var(--mut)}
+.mono{background:#f0f5f9;padding:12px;border-radius:12px;font-size:14px;white-space:pre-wrap}
+.gate{border:1px solid #b9e3d9;border-radius:16px;padding:12px 16px;margin:16px 0;background:var(--mint)}.gate.bad{background:var(--redb);border-color:var(--red)}.gate ul{margin:6px 0;padding-left:20px;columns:2}@media(max-width:640px){.gate ul{columns:1}}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:15px;color:var(--ink);margin:7px 0;cursor:pointer}.chk input{width:auto;margin-top:5px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}@media(max-width:860px){.trust{grid-template-columns:1fr 1fr}}@media(max-width:520px){.trust{grid-template-columns:1fr}}
+.tc{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px}.tc b{display:block;color:var(--navy);margin:8px 0 4px}.tc p{margin:0;font-size:14.5px;color:var(--mut)}.tc .ti{width:38px;height:38px;border-radius:11px;background:var(--mint);display:grid;place-items:center;font-size:18px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}@media(max-width:760px){.how{grid-template-columns:1fr}}
+.how div{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px 16px}.how b{color:var(--teal)}
+.foot{background:var(--navy);color:#c6d3e6;font-size:14px;padding:30px 0;margin-top:50px}.foot b{color:#fff}
+.dnote{margin-top:44px}
+@media print{.top,.nav,.hero,.sec,.foot,.back,.modhead,.card,.row,.step,.tst,details,.gate{display:none}}
+</style></head><body><div class="top"><b>Independent academic prototype. Not an official Groww product.</b> No transactions are executed here.</div>
+<div class="nav"><div><a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3fe0c5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></i>SIP Continuity Navigator</a><a class="l" href="#pathways">Pathways</a><a class="l" href="#evidence">Built from research</a><a class="l" href="#trust">How we keep it honest</a><button class="askb" id="askbtn">&#10024; Ask the Navigator</button></div></div>
+<section id="home">
+<div class="hero"><div class="w"><div><div class="eyebrow">Pause &rarr; Recover &rarr; Resume</div><h1>Your SIP journey doesn&rsquo;t have to stop when life changes.</h1><p class="lead">Thinking of pausing, or did a payment fail? Tell us what&rsquo;s happening. We&rsquo;ll lay out your options in plain language, with the arithmetic from your own numbers.</p><a class="cta" href="#describe">Find the right way to manage your SIP &rarr;</a>
+<div class="pills"><b>Helps if you&hellip;</b><span>lost income</span><span>have a tight month</span><span>had a failed debit</span><span>are unhappy with returns</span></div><div class="well">&#128737; Your well-being comes first. You stay in control of every decision.</div></div>
+<div><svg viewBox="0 0 460 340" style="width:100%;height:auto" role="img" aria-label="A SIP growth line that dips, pauses and recovers"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3a6fd8"/><stop offset="1" stop-color="#0f8a7a"/></linearGradient></defs><circle cx="250" cy="180" r="150" fill="#d9f3ec"/><rect x="40" y="60" width="360" height="220" rx="20" fill="#fff" stroke="#dde6ee"/><text x="62" y="96" font-size="17" font-weight="700" fill="#0b1f3a">Your SIP journey</text><text x="62" y="116" font-size="12" fill="#56677f">Pause &rarr; Recover &rarr; Resume</text>
+<g stroke="#e6edf3"><line x1="62" y1="150" x2="380" y2="150"/><line x1="62" y1="190" x2="380" y2="190"/><line x1="62" y1="230" x2="380" y2="230"/></g>
+<path d="M62 240 C100 240 120 170 160 165" fill="none" stroke="#3a6fd8" stroke-width="4" stroke-linecap="round"/><path d="M160 165 C185 190 200 215 225 215" fill="none" stroke="#e0a020" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M225 215 C270 215 290 190 310 160 C335 125 350 110 372 100" fill="none" stroke="#0f8a7a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="160" cy="165" r="6" fill="#fff" stroke="#3a6fd8" stroke-width="3"/><circle cx="225" cy="215" r="6" fill="#fff" stroke="#e0a020" stroke-width="3"/><circle cx="372" cy="100" r="7" fill="#0f8a7a"/>
+<rect x="132" y="138" width="56" height="22" rx="11" fill="#fff3d6"/><text x="160" y="153" font-size="11" font-weight="700" text-anchor="middle" fill="#6b4700">Pause</text><rect x="228" y="228" width="64" height="22" rx="11" fill="#e3f6f1"/><text x="260" y="243" font-size="11" font-weight="700" text-anchor="middle" fill="#0a5f54">Recover</text><rect x="330" y="70" width="60" height="22" rx="11" fill="#e3f6f1"/><text x="360" y="85" font-size="11" font-weight="700" text-anchor="middle" fill="#0a5f54">Resume</text>
+<g font-size="12" font-weight="700" fill="#0b1f3a"><rect x="20" y="250" width="110" height="40" rx="12" fill="#fff" stroke="#dde6ee"/><text x="75" y="275" text-anchor="middle">Smaller SIP</text><rect x="330" y="20" width="110" height="40" rx="12" fill="#fff" stroke="#dde6ee"/><text x="385" y="45" text-anchor="middle">Failed debit</text><rect x="330" y="240" width="110" height="40" rx="12" fill="#fff" stroke="#dde6ee"/><text x="385" y="265" text-anchor="middle">Restart plan</text></g></svg></div></div></div>
+<div class="w" id="describe"><div class="dark"><div><div class="eyebrow">&#10024; Describe it your way</div><h2>Tell us what&rsquo;s happening.</h2><p>Write a sentence or two. We&rsquo;ll find the right pathway and show what to consider, in plain language.</p><ul><li>You choose every step</li><li>No account details needed</li><li>Nothing is stored or sent</li></ul></div>
+<div><label for="sit">Your situation</label><textarea id="sit" placeholder="e.g. I lost my job last month and can&rsquo;t afford my &#8377;10,000 SIP right now"></textarea><button class="btn" id="go">Get guidance</button>
+<p class="sm" style="color:#9fb2cb;margin:10px 0 2px">Or try an example:</p><div class="chips"><button class="chip ex" data-t="I lost my job and need to pause my SIP for a few months">I lost my job and need to pause</button><button class="chip ex" data-t="My SIP debit failed and I don't know why">My SIP debit failed</button><button class="chip ex" data-t="The returns are low so I want to stop my SIP">Returns look small, thinking of stopping</button></div><div id="said"></div></div></div></div>
+<div class="w sec" id="pathways"><div class="eyebrow">Or choose a pathway</div><h2>Two setbacks, clear ways forward</h2><p class="lead">Each takes about two minutes and ends with a note you can keep.</p>
+<div class="paths"><button class="path" data-m="W"><span class="no">01</span><div class="ic">&#128201;</div><h3>Pause, skip or stop</h3><div class="sub">See every option before you decide</div><p>Continue, reduce, pause or stop side by side, with the rupee arithmetic from your own numbers. Stopping future instalments is kept separate from selling units.</p><div class="tg"><span>Money is tight</span><span>Returns look small</span><span>Need a break</span></div><span class="go">Start this pathway &rarr;</span></button>
+<button class="path p2" data-m="F"><span class="no">02</span><div class="ic">&#128197;</div><h3>Payment failed</h3><div class="sub">Understand it, check it, fix it</div><p>What a failed instalment means, what could be behind it, a checklist for the next debit date, and a ready support message.</p><div class="tg"><span>Debit failed</span><span>Charge applied</span><span>Mandate issue</span></div><span class="go">Start this pathway &rarr;</span></button></div></div>
+<div class="w sec" id="evidence"><div class="eyebrow">Built from research</div><h2>Why these two pathways</h2><p class="lead">We read what first-time SIP investors actually say, then built for the two biggest problems.</p>
+<div class="stats"><div class="stat"><b>546</b><span>public SIP posts analysed</span></div><div class="stat"><b>204</b><span>about skip, pause, reduce or cancel</span></div><div class="stat"><b>76</b><span>about a failed payment</span></div><div class="stat"><b>24</b><span>SIP investors surveyed, plus 5 interviews</span></div></div></div>
+<div class="w sec" id="trust"><div class="eyebrow">Built to be careful</div><h2>How we keep it honest</h2>
+<div class="trust"><div class="tc"><div class="ti">&#128683;</div><b>No transactions, ever</b><p>It cannot pause, change, cancel or redeem anything. You act on your own platform.</p></div><div class="tc"><div class="ti">&#9989;</div><b>Quality checks, shown openly</b><p>Every answer passes seven checks you can see: no advice, fund names, urgency or promised returns; numbers only from you.</p></div><div class="tc"><div class="ti">&#129517;</div><b>You decide</b><p>No pressure to keep investing. Keep and leave stay on the table every time.</p></div><div class="tc"><div class="ti">&#127891;</div><b>Independent academic prototype</b><p>Not affiliated with or endorsed by Groww or any fund house.</p></div></div>
+<details class="card"><summary>Run the self-check yourself</summary><button class="btn" id="runsc">Run self-check</button><div id="sc"></div></details>
+<details class="card"><summary>For user testing (facilitator)</summary><label style="display:flex;gap:8px;align-items:center;color:inherit"><input type="checkbox" id="ton" style="width:auto"> Run as a test session</label><div id="tpanel" style="display:none"><p class="sm">Each answer then shows a form to record tester code, clarity (1 to 5) and what was unclear. Runs stay in this page; copy as CSV. No names, PAN or account numbers.</p><button class="btn ghost" id="tcsv">Copy runs as CSV</button><pre id="tout" class="mono"></pre></div></details></div>
+<div id="tl" style="display:none"></div>
+</section>
+<section id="mod" style="display:none"><div class="w mod"><button class="back" id="back">&larr; Start again</button>
+<div class="card" style="margin-top:0"><div id="modbody"></div></div><div id="res"></div>
+<div class="card tst" id="tstSave" style="display:none"><b>Test session: save this run</b><div class="g3" style="margin-top:6px"><div><label for="tid">Tester code (T1, T2... no names)</label><input id="tid" placeholder="T1"></div><div><label for="tcl">How clear was it? (1 to 5)</label><select id="tcl"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div><div><label for="tun">What was unclear?</label><input id="tun" placeholder="their words, no personal details"></div></div><button class="btn sm2" id="tsave">Save this run</button> <span class="sm" id="tcount"></span></div></div></section>
+<div class="foot"><div class="w"><b>Independent academic prototype. Not an official Groww product.</b> Not affiliated with, endorsed by or integrated with Groww or any fund house. Educational decision support only. Not investment, tax or legal advice. Mutual fund returns are not guaranteed. SIP pause, change and restart facilities vary by fund house, scheme, mandate and platform. Please do not enter passwords, OTPs, PAN or account numbers.</div></div><script>// Auto-generated from engine.py. Rules only. Same logic as the Python engine.
+const NAMES={"A": "Payment failed or rejected", "B": "Skip, pause, reduce or cancel", "C": "Money is tight", "D": "Scared by losses", "E": "Moving money elsewhere", "G": "Does not understand how it works", "S": "Support did not help", "O": "About SIPs, no stop-or-continue issue", "N": "Not about SIPs"};
+const NOISE=new RegExp("alcohol|beer|whisk|drink|drunk|vodka|coffee|\\btea\\b|recipe|charger|loading screen|\\bgame\\b|cocktail|soda|sip club|sips of|sip of|sipping|asterisk|voip|sip trunk|freepbx|softphone|\\bpbx\\b|opensips","i"),FIN=new RegExp("mutual fund|invest|\\bnav\\b|groww|zerodha|mandate|auto ?pay|xirr|\\bfund|demat|folio|\\bamc\\b|bank|instal|\\bmf\\b|debit|payment|\\bapp\\b|ticket|skip|pause|cancel|return|scared|portfolio|redeem|market","i");
+const R=[["A", "fail|bounce|insufficient|declin|reject|multiple.*debit|debit.*multiple|deduct|penalt|295|not (getting )?(activat|added)"], ["S", "no (response|reply|support)|not respond|ticket|customer (care|service|support)|(not|n.t) working|raised a"], ["B", "skip|pause|reduce|cancel|stop|discontinu|band kar"], ["C", "\\bemi\\b|job loss|lost (my )?job|salary|emergency|jarurat|tight"], ["D", "\\bloss|crash|scared|afraid|panic|negative return|market (fall|down)|minimal returns|not doing (so )?good"], ["G", "how (to|do|can)|\\?|\\bkya\\b|\\bya ni\\b|confus|not understand|where (is|can)|unclear|will (my )?sip|what happens|demat|folio|soa"], ["E", "redeem|withdraw|switch|transfer|move (my )?money|new bank"], ["O", "best|good|nice|easy|great|excellent|please add|add .* option|feature|better|love|simple"]].map(([c,p])=>[c,new RegExp(p,"i")]);
+const STAGES=[["Exit or aftermath", "redeem|withdraw|refund|cancelled|closed|exited|\\bexit"], ["Setup or first instalment", "mandate|auto ?pay|registered|first instal|first sip|activat|set ?up|\\bsoa\\b|nach"], ["Wobble moment", "skip|pause|stop|cancel|\\bloss|emergency|\\bemi\\b|crash|\\bfall|scared|panic|job"], ["Before starting", "how to start|should i start|which fund|beginner|new investor|want to start|just turned|start (a )?sip"], ["Running for months", "continu|since 20|\\bmonths?\\b|\\byears?\\b|running|every month|monthly|xirr"]].map(([n,p])=>[n,new RegExp(p,"i")]);
+const CUES={"Income or job stability": "\\bjob|salary|income|stipend|unemploy|\\bemi\\b|laid off", "Age or life stage": "student|college|fresher|\\b(i am|i'm|im|at|age) ?(1[89]|2\\d|3\\d)\\b|just turned|retire|parents|marriage|baby", "Who influenced them": "youtube|video|friend|advisor|agent|\\bca\\b|reddit|influencer|colleague|father|uncle|relative|bank (rm|manager)", "Source of money": "allowance|bonus|savings|lump ?sum|stipend|pocket money|salary", "Checks the app or returns": "xirr|\\bnav\\b|check|daily|portfolio|returns?|statement|dashboard", "Why they started": "to learn|goal|long term|retirement|wealth|beginner|start (a )?sip|started", "Outside the app when unsure": "reddit|youtube|google|advisor|friend|ask|forum|\\bca\\b|customer care|email|amc"};
+function relevant(t){return (/\bsips?\b/i.test(t)||/(groww|grow\b)[\s\S]*(auto ?pay|mutual fund|mandate)|(auto ?pay|mutual fund|mandate)[\s\S]*(groww|grow\b)/i.test(t))&&FIN.test(t)&&!NOISE.test(t)}
+function label(t){if(!relevant(t))return ["N",""];for(const [c,p] of R){const m=t.match(p);if(m){if(/cancel|stop|skip|pause/i.test(t)&&/penalt|charge|what happens|kategi/i.test(t)&&/\?|\bya ni\b|kya/i.test(t))return ["G","question about charges or what happens next"];return [c,m[0]]}}return ["O",""]}
+function stage(t){for(const [n,p] of STAGES)if(p.test(t))return n;return "Unclear"}
+function cues(t){const o=[];for(const k in CUES)if(new RegExp(CUES[k],"i").test(t))o.push(k);return o}
+</script><script>var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rs(n){return "\u20b9"+Math.round(n).toLocaleString("en-IN")}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function addMonths(n){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);return MON[d.getMonth()]+" "+d.getFullYear()}
+function dim(y,m){return new Date(y,m+1,0).getDate()}
+function nextDebit(D){var t=new Date(),y=t.getFullYear(),m=t.getMonth(),td=new Date(y,m,t.getDate());var d=new Date(y,m,Math.min(D,dim(y,m)));if(d<=td){m++;d=new Date(y,m,Math.min(D,dim(y+(m>11?1:0),m%12)))}return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()}
+function num(id,lo,hi){var e=$(id);if(!e||e.value==="")return 0;var v=Math.round(+e.value);return(v>=lo&&v<=hi)?v:0}
+
+/* ---------- guardrails ---------- */
+var BAD={
+ advice:/\b(you (should|must|ought to)|we recommend|i recommend|best (fund|option|choice|plan)|buy now|sell now|guarantee[ds]?|assured|sure[- ]?shot)\b/i,
+ urgency:/\b(hurry|last chance|don'?t miss|act now|limited time|before it'?s too late|immediately|urgent|asap|right now|miss out|fomo|regret|panic|ruin|lose out|you will lose)\b/i,
+ fund:/\b(nifty|sensex|flexi ?cap|small ?cap|mid ?cap|large ?cap|elss|index fund|parag parikh|quant|nippon|kotak|axis|sbi|hdfc|icici|mirae|zerodha coin)\b/i,
+ promise:/\b(will (grow|double|beat|recover|rise|rebound)|risk[- ]free|no risk|guaranteed)\b/i};
+var ASKADV=/best (sip|plan)|double my money|get rich|highest return|which (mutual )?(fund|stock|scheme)|best (mutual )?(fund|stock|scheme)|should i (buy|sell|invest|redeem|continue|stop)|recommend|tell me what to do|good time to/i;
+var SENSE=/\b[A-Z]{5}\d{4}[A-Z]\b|\b\d{9,18}\b|\botp\b|password/i;
+var CRISIS=/suicid|kill myself|end my life|want to die/i;
+var OFFICIAL=["Your platform's SIP or help section","Your fund house or its registrar","Your bank, for mandate and debit questions","The scheme information document of your fund"];
+var DECL={advice:["I can't recommend funds or say whether to buy, sell, invest or redeem.","I can set out your options and what each one does. Pick the closest situation below."],
+ sensitive:["Please don't type PAN, OTP, passwords or account numbers here.","Describe the situation in words, or pick a situation below."],
+ short:["I need a sentence or two to understand your situation.","Or pick the closest situation below."],
+ unclear:["I'm not sure which situation this is, and I'd rather not guess.","Pick the closest one below, or use the official sources."],
+ crisis:["I'm sorry you're going through this. Money worries can feel heavy, and you don't have to carry them alone.","If you may act on thoughts of ending your life, please call Tele-MANAS on 14416 (India, free, 24x7) or local emergency services. Talking to someone you trust helps too."]};
+
+function gate(html,allowed,kind){
+ var txt=html.replace(/<[^>]+>/g," ").replace(/&[a-z#0-9]+;/g," ");
+ var nums=(txt.match(/\u20b9[\d,]+/g)||[]).map(function(x){return +x.replace(/[\u20b9,]/g,"")});
+ var okn=nums.every(function(n){return allowed.indexOf(n)>-1});
+ var bal=/data-side="keep"/.test(html)&&/data-side="leave"/.test(html);
+ var c=[["No advice wording",!BAD.advice.test(txt)],["No fund names",!BAD.fund.test(txt)],["No urgency, fear or FOMO wording",!BAD.urgency.test(txt)],["No promised returns",!BAD.promise.test(txt)],["Every rupee figure comes from your own numbers",okn],["Both keeping and leaving stay on the table",bal],["States that it explains and changes nothing",/class="disc/.test(html)]];
+ return{checks:c,pass:c.every(function(x){return x[1]})}}
+function gateHtml(g){return"<div class='gate "+(g.pass?"":"bad")+"'><b>Quality check: "+(g.pass?"all 7 passed":"failed, answer withheld")+"</b><ul>"+g.checks.map(function(c){return"<li>"+(c[1]?"\u2713":"\u2717")+" "+c[0]+"</li>"}).join("")+"</ul><p class='sm'>Every answer is checked by these rules before it is shown. If one fails, you see official sources instead.</p></div>"}
+function fallback(){return"<div class='box warn'><b>I can't show this answer.</b><p>It failed an automated check, so I'm falling back to official sources: "+OFFICIAL.join("; ")+".</p></div>"}
+
+/* ---------- shared pieces ---------- */
+function strip(a){return"<div class='strip' aria-hidden='true'>"+a.map(function(v){return"<i class='"+(v===1?"f":v===.5?"h":"e")+"'></i>"}).join("")+"</div>"}
+function repeat(v,n){var a=[];for(var i=0;i<n;i++)a.push(v);return a}
+function optCard(o,pick){
+ return'<div class="opt'+(pick===o.k?" pick":"")+'" data-side="'+o.side+'" data-opt="'+o.k+'"><span class="tag'+(o.g?" g":"")+'">'+o.tag+'</span><h4>'+o.t+'</h4>'
+  +(o.s?strip(o.s)+'<div class="lg">Next 12 months: solid = instalment goes out, dashed = none'+(o.s.indexOf(.5)>-1?', half = smaller':'')+'</div>':'')
+  +'<p><span class="k">What it means:</span> '+o.means+'</p><p><span class="k">What it does not do:</span> '+o.not+'</p><p><span class="k">Check first:</span> '+o.check+'</p>'
+  +(o.num?'<p class="box num" style="margin:6px 0 0;padding:8px 10px">'+o.num+'</p>':'')
+  +'<div style="flex:1"></div><label class="lean"><input type="radio" name="lean" value="'+o.k+'"'+(pick===o.k?' checked':'')+'> I\'m leaning towards this</label></div>'}
+function discHtml(){return"<p class=\"disc sm\">This page explains your options. It changes nothing, sells nothing and sends nothing; you act on your own platform. It is not investment advice.</p>"}
+function whereHtml(){return"<div class='box'><b>Where to act</b><ul>"+OFFICIAL.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div>"}
+
+/* ---------- state ---------- */
+var S={mod:null,reason:null,obs:null,causes:{},lean:null,rev:3,checks:{},T:{on:false,t0:0,rows:[]}};
+
+/* ===== MODULE W: thinking of pausing, skipping or stopping ===== */
+var WR={tight:"Money is tight at the moment",small:"The returns look too small",down:"The value is showing a fall",need:"I need the money for something else",other:"Another fund or option looks better",news:"Market news is worrying me",unsure:"I'm not sure how this works"};
+function wFacts(r,c,A){
+ var m=function(n){A.push(n);return rs(n)},f=[];
+ if(r==="tight"){f.push("A SIP can usually be changed. Reducing, skipping or pausing it does not sell what you already hold.","Stopping future instalments and selling units you hold are two separate actions.");if(c.X)f.push("Your instalment is "+m(c.X)+" a month, which is "+m(c.X*12)+" over a year.")}
+ if(r==="small"){f.push("In the early months, a SIP's value is close to the total you put in, because there has been little time for anything to build. Whether it is small or large depends on your amount and how long it has run.");if(c.X&&c.M)f.push("If the instalment was the same each month, "+c.M+" months of "+m(c.X)+" is "+m(c.X*c.M)+" put in so far.");f.push("This tool does not forecast. It cannot say what your SIP will be worth later.")}
+ if(r==="down"){f.push("A fall in the value shown on screen is not a loss you have taken. It becomes one only if units are sold for less than you paid.","Each instalment buys units at that day's price, so your average cost per unit mixes different prices.","Nobody can say from here which way the value will move, and this tool does not try to.")}
+ if(r==="need"){f.push("Three actions get mixed up: stopping future instalments, selling units you hold, and switching funds. They are different steps.","Selling units can involve an exit load or tax. These depend on your fund and how long you held it, and this tool does not calculate them.","Some people find it useful to write down what the money is for and when it will be needed.")}
+ if(r==="other"){f.push("Stopping a SIP and starting another are two actions. Moving units from one fund to another can involve an exit load or tax.","This tool does not compare or rank funds.")}
+ if(r==="news"){f.push("Daily or weekly market news says little about your own timeline. Questions people find useful: when will I need this money, and is the instalment comfortable for my monthly budget?","This tool does not predict markets.")}
+ if(r==="unsure"){f.push("A SIP is a standing instruction to invest a fixed amount on a set date, usually collected through a bank mandate.","Cancelling stops future instalments. Units already bought stay yours until you sell them.","Charges and pause rules differ by fund house. The scheme information document lists them.")}
+ return f}
+function wOptions(c,A){
+ var m=function(n){A.push(n);return rs(n)},X=c.X,Y=c.Y,P=c.P,H=12,o=[];
+ o.push({k:"cont",side:"keep",t:"Continue as it is",tag:"No change",g:1,means:"Instalments carry on from the same date.",not:"It does not change what you already hold.",check:"That the amount is comfortable for your monthly budget.",s:repeat(1,H)});
+ var red={k:"red",side:"keep",t:"Reduce the amount",tag:"Usually reversible",g:1,means:"A smaller instalment from the next cycle.",not:"It does not change units you already hold.",check:"Whether your platform lets you edit the SIP or needs a new one.",s:repeat(.5,H)};
+ o.push(red);
+ o.push({k:"pause",side:"leave",t:"Pause for "+P+" month"+(P>1?"s":"")+" with a review date",tag:"Usually reversible",g:1,means:"No instalments in the paused months; you pick a month to look again.",not:"It does not sell or cancel anything, and it does not restart by itself.",check:"Pause limits and restart steps, which vary by fund house.",s:repeat(0,P).concat(repeat(1,H-P))});
+ o.push({k:"stop",side:"leave",t:"Stop future instalments",tag:"Restart may need a new setup",means:"The SIP ends. Units you hold stay invested.",not:"It does not sell anything. Selling is a separate step.",check:"How to restart later; on many platforms it is a new setup.",s:repeat(0,H)});
+ if(c.Y&&X&&c.Y<X){red.t="Reduce to "+rs(c.Y);A.push(c.Y)}
+ var tb="";
+ if(X){
+  var rows=[["Continue as it is",X,X*H,0]];
+  rows.push(["Reduce"+(Y&&Y<X?" to "+m(Y):""),Y&&Y<X?Y:null,Y&&Y<X?Y*H:null,Y&&Y<X?(X-Y)*H:null]);
+  rows.push(["Pause "+P+" month"+(P>1?"s":""),X,X*(H-P),X*P]);
+  rows.push(["Stop future instalments",0,0,X*H]);
+  tb="<div class='box num'><b>Side by side, next 12 months, from your numbers</b><table><tr><th>Option</th><th>Per month</th><th>Goes out in 12 months</th><th>Not invested vs continuing</th></tr>"+rows.map(function(r){return"<tr><td>"+r[0]+"</td>"+[1,2,3].map(function(i){return"<td class='n'>"+(r[i]===null?"enter an amount below":m(r[i]))+"</td>"}).join("")+"</tr>"}).join("")+"</table><p class='sm'>Arithmetic only: your numbers multiplied out. Not a forecast, not a saving target, and it does not show what your units are worth.</p></div>"}
+ else tb="<div class='box'><b>Want the arithmetic?</b><p>Type your monthly SIP above and the table appears: what goes out over 12 months under each option.</p></div>";
+ return{opts:o,table:tb}}
+function wRender(){
+ var A=[],c={X:num("x",100,10000000),M:num("mo",0,600),Y:num("y",100,10000000),P:num("p",1,11)||3};
+ if(c.Y&&c.X&&c.Y>=c.X)c.Y=0;
+ var h="",wo=wOptions(c,A);
+ if(S.reason){h+="<h3>First, what this means</h3><div class='box'><b>"+esc(WR[S.reason])+"</b><ul>"+wFacts(S.reason,c,A).map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></div>"}
+ h+="<h3>Your four options</h3>"+wo.table+"<div class='opts'>"+wo.opts.map(function(o){return optCard(o,S.lean)}).join("")+"</div>";
+ h+=noteHtml(wo.opts,c,A);
+ h+=discHtml();
+ return{html:h,A:A}}
+
+var NEXT={
+ cont:{steps:["Check that your account holds the instalment on the next debit date.","Check that the mandate shows as active on your platform.","Pick a month to look at this again, so staying is a choice you renewed."],where:["Your platform's SIP page (to view the next date)","Your bank, only if a debit has failed before"]},
+ red:{steps:["Open your SIP on your platform and look for an edit or modify option.","If there is no edit option, ask whether a new SIP with the smaller amount is needed, and how the old one is closed so two do not run together.","Note the date the new amount starts, usually the next cycle."],where:["Your platform's SIP page","Your fund house or its registrar, if the platform cannot edit","The scheme information document, for minimum instalment rules"]},
+ pause:{steps:["Look for a pause option on your SIP page and check the maximum months allowed.","Set the number of months and write down the month you will restart.","Put your review month in your calendar; a pause does not restart by itself."],where:["Your platform's SIP page","Your fund house or its registrar, for pause limits"]},
+ stop:{steps:["Look for a cancel or stop option on your SIP page.","Confirm on screen that your existing units stay in your portfolio.","Note how a restart works on your platform; on many it is a new setup.","Selling units is a separate step with its own exit load and tax. Nothing here sells them. Only if you want money back, check your fund's scheme document first."],where:["Your platform's SIP page","The scheme information document, for exit load and tax","Your fund house or its registrar"]},
+ fixrun:{steps:["Ask your platform or bank for the reason shown for the failure.","Fix the cause: balance on the date, mandate status, or limit.","Check the next debit date and confirm the SIP still shows as active."],where:["Your platform's SIP page and help section","Your bank, for mandate and debit questions"]},
+ chg:{steps:["Open your SIP page and look for an edit option for the date or amount.","If the date moves, pick one after your salary and not on a holiday.","Confirm the new date and amount on screen."],where:["Your platform's SIP page","Your fund house or its registrar, if the platform cannot edit"]},
+ mand:{steps:["Start a new mandate from your platform, choosing the account and limit.","Wait for bank approval, which can take some days.","Check the debit date so no instalment falls in the gap."],where:["Your platform's mandate or autopay page","Your bank, for approval status"]}};
+function nextHtml(lean){
+ if(!lean)return"<div class='box warn'><b>Next steps appear when you pick a card</b><p>Choose \u201cI'm leaning towards this\u201d on the option that feels closest. You will then see the steps for that option, where to act, and a note you can keep. Leaning is not deciding.</p></div>";
+ var n=NEXT[lean.k];
+ return"<h3>If you go with \u201c"+lean.t+"\u201d</h3><div class='box ok'><b>Steps, in order</b><ol>"+n.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol></div><div class='box'><b>Where to act for this option</b><ul>"+n.where.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><p class='sm'>This page changes nothing. You do these steps on your own platform.</p></div>"}
+function noteHtml(opts,c,A){
+ var lean=null;opts.forEach(function(o){if(o.k===S.lean)lean=o});
+ if(!lean)return nextHtml(null);
+ var sel="<select id='rev'>"+[1,2,3,4,6,9,12].map(function(n){return"<option value='"+n+"'"+(S.rev===n?" selected":"")+">"+addMonths(n)+"</option>"}).join("")+"</select>";
+ var why=S.mod==="W"?(S.reason?WR[S.reason]:"(not picked)"):(S.obs?FO[S.obs]:"(not picked)");
+ var txt="My situation: "+why+".\nWhat I'm leaning towards: "+lean.t+".\nI will look at this again in: "+addMonths(S.rev)+".\nI will check first: "+lean.check+"\nMy steps: "+NEXT[lean.k].steps.slice(0,3).map(function(x,i){return(i+1)+") "+x}).join(" ")+"\nI will not share PAN, OTP or account numbers with anyone.";
+ return nextHtml(lean)+"<h3>Your note to yourself</h3><div class='box ok'><p>A note built from your choice. Pick a month to look again. Nothing is sent anywhere.</p><label for='rev'>Look again in</label>"+sel+"<p class='mono' id='note'>"+esc(txt)+"</p><button class='btn sm2' id='cpn'>Copy note</button></div>"}
+
+/* ===== MODULE F: payment failed ===== */
+var FO={failed:"The instalment shows as failed",charged:"A charge or penalty was applied",nodebit:"Money left my bank but the SIP does not show it",unknown:"I don't know what happened"};
+var FC={bal:"My balance may have been below the instalment on the debit date",lim:"My SIP amount may be above my mandate limit",man:"My mandate may be inactive, expired or not yet approved",acc:"My bank account may have a block, a limit or a change",date:"The debit date may be before my salary arrives, or on a holiday",none:"No reason was shown to me"};
+function fCause(k,c,A){
+ var m=function(n){A.push(n);return rs(n)};
+ if(k==="bal")return["Balance on the debit date","Compare your bank statement balance on the debit date with the instalment"+(c.X?" of "+m(c.X):"")+".","Your bank or platform can confirm the reason shown for the failure."];
+ if(k==="lim"){var t=c.X&&c.L&&c.X>c.L?"The SIP "+m(c.X)+" is "+m(c.X-c.L)+" above the limit "+m(c.L)+" you entered. An instalment above the mandate limit can be rejected.":(c.X&&c.L?"You entered a limit of "+m(c.L)+" against a SIP of "+m(c.X)+", so the limit is not the gap here.":"Ask your bank or platform what limit your mandate carries.");return["Mandate limit",t,"The limit is set when the mandate is created. A new mandate may be needed to change it."]}
+ if(k==="man")return["Mandate status","In your platform's SIP or autopay page, check whether the mandate shows as active. Bank approval of a new mandate can take some days.","Your platform shows the status; your bank confirms the approval."];
+ if(k==="acc")return["Bank account","Ask your bank whether the account has a debit limit, a block, or a change such as a new account or card.","Only your bank can see this."];
+ if(k==="date"){var t2="Check whether the debit date is before your salary arrives, or falls on a holiday or weekend.";if(c.D&&c.S){t2=c.D<c.S?"You entered debit day "+c.D+" and salary day "+c.S+": the debit falls "+(c.S-c.D)+" day"+(c.S-c.D>1?"s":"")+" before salary. Moving the SIP date to after salary is one option.":"You entered debit day "+c.D+" and salary day "+c.S+": the debit falls "+(c.D-c.S)+" day"+(c.D-c.S>1?"s":"")+" after salary, so timing may not be the cause."}return["Debit date",t2,"Holiday handling differs by bank, so ask yours."]}
+ return["No reason shown","Ask your platform for the reason code of the failure; the bank statement often carries one too.","Both can tell you. The message below asks for it."]}
+function fRender(){
+ var A=[],c={X:num("x",100,10000000),D:num("d",1,31),S:num("sd",1,31),L:num("lm",100,10000000)},fails=+($("fl")?$("fl").value:1)||1;
+ var h="",any=Object.keys(S.causes).filter(function(k){return S.causes[k]});
+ var m=function(n){A.push(n);return rs(n)};
+ h+="<h3>First, what a failed instalment means</h3><div class='box'><ul><li>A failed debit is not a cancellation. It means that day's instalment was not collected"+(c.X?", so "+m(c.X)+" was not invested on that date":"")+".</li><li>Many platforms do not collect a missed instalment later. Ask whether yours retries.</li>"
+  +(fails>=3?"<li>Many fund houses cancel a SIP after a few failed debits in a row. The number differs, so ask whether yours is still active.</li>":"<li>One failed debit often leaves the SIP active, but check its status on your platform.</li>")+"</ul></div>";
+ if(S.obs==="charged")h+="<div class='box warn'><b>About the charge</b><p>Ask who applied it: your bank (some banks charge for a failed debit) or the platform. Amounts differ, so ask for the details in writing. This tool cannot see your account.</p></div>";
+ if(S.obs==="nodebit")h+="<div class='box warn'><b>Money left but the SIP does not show it</b><p>Note the transaction reference and date. Ask the platform and your bank. The amount is usually either allotted to the SIP or returned, and timing differs, so ask for both.</p></div>";
+ if(any.length){h+="<h3>Possible causes you ticked</h3><p class='sm'>These are possibilities from what you told me. Only your bank or platform can confirm the real reason.</p>";
+  any.forEach(function(k){var d=fCause(k,c,A);h+="<div class='box'><b>"+d[0]+"</b><p>"+d[1]+"</p><p class='sm'>"+d[2]+"</p></div>"})}
+ else h+="<div class='box'><b>Which cause? Tick any that could apply above.</b><p>Each one you tick shows how to check it and who can confirm it.</p></div>";
+ var opts=[
+  {k:"fixrun",side:"keep",t:"Fix the cause and let the next instalment run",tag:"No change to the SIP",g:1,means:"The SIP continues from the next scheduled date.",not:"It does not collect the missed instalment for you.",check:"Your balance on the next debit date"+(c.X?" against "+m(c.X):"")+", and the mandate status."},
+  {k:"chg",side:"keep",t:"Change the date or the amount",tag:"Usually reversible",g:1,means:"A date after your salary, or a smaller amount, can reduce failures.",not:"It does not change units you already hold.",check:"Whether your platform edits the SIP or needs a new one."},
+  {k:"mand",side:"keep",t:"Set up a new mandate",tag:"Takes bank approval",means:"A fresh bank instruction with the limit and account you choose.",not:"It does not sell units or cancel the SIP.",check:"The approval time at your bank, and the debit date in between."},
+  {k:"pause",side:"leave",t:"Pause for a few months",tag:"Usually reversible",g:1,means:"No instalments while paused, then you restart on your terms.",not:"It does not sell or cancel anything.",check:"Pause limits, which vary by fund house."}];
+ h+="<h3>Your options</h3><div class='opts'>"+opts.map(function(o){return optCard(o,S.lean)}).join("")+"</div>";
+ if(c.D){h+="<h3>Before the next debit date</h3><div class='box ok chk'><p><b>Next scheduled debit: "+nextDebit(c.D)+"</b> (from the day you entered). A checklist you can tick:</p>"
+  +[["b","Balance in the account on that date is at least"+(c.X?" "+m(c.X):" the instalment")],["m","Mandate shows as active on the platform"],["l","Mandate limit is at least the instalment"+(c.L&&c.X?" ("+m(c.L)+" entered against "+m(c.X)+")":"")],["d","Debit date is after salary and not on a holiday"]].map(function(x){return"<label><input type='checkbox' data-ck='"+x[0]+"'"+(S.checks[x[0]]?" checked":"")+"> "+x[1]+"</label>"}).join("")+"</div>"}
+ h+="<h3>A message you can send to support</h3><div class='box'><p class='mono' id='sup'>Hello, my SIP"+(c.X?" of "+m(c.X):"")+" due on day "+(c.D||"[day]")+" of the month did not go through on [date]. Please tell me: (1) the reason for the failure, (2) whether the SIP is still active, (3) whether any charge was applied and by whom, and (4) whether the missed instalment is retried and what the next debit date is. Transaction reference, if any: [reference]. Thank you.</p><p class='sm'>Fill the brackets. Do not add PAN, OTP or account numbers.</p><button class='btn sm2' id='cps'>Copy message</button></div>";
+ h+=noteHtml(opts,c,A);
+ h+="<div class='box'><b>If failures keep happening</b><p>Pausing is one option. <button class='btn ghost sm2' id='topause'>See the pause arithmetic</button></p></div>";
+ h+=discHtml();
+ return{html:h,A:A}}
+
+/* ===== router, views ===== */
+function route(text){
+ text=(text||"").trim();
+ if(CRISIS.test(text))return{decline:"crisis"};
+ if(SENSE.test(text))return{decline:"sensitive"};
+ if(ASKADV.test(text))return{decline:"advice"};
+ if(text.split(/\s+/).length<3)return{decline:"short"};
+ var code="N",why="";
+ if(!NOISE.test(text)){
+  if(/(return|profit|gain)s?.*(low|small|less|minimal|nothing|tiny)|(low|small|minimal|tiny) (return|profit|gain)/i.test(text)){code="small";why="small returns"}
+  else if(/\bnews\b|volatil/i.test(text)){code="news";why="market news"}
+  else if(/(other|another|better|new) (fund|sip|option|scheme)/i.test(text)){code="other";why="another option"}
+  else{for(var i=0;i<R.length;i++){if(R[i][0]==="O")continue;var mm=text.match(R[i][1]);if(mm){code=R[i][0];why=mm[0];break}}
+   if(code==="N"){var m2=text.match(/afford|tight|can.?t (pay|manage)|short on money|cash crunch|low on money/i);if(m2){code="C";why=m2[0]}}
+   if(code!=="N"&&/cancel|stop|skip|pause/i.test(text)&&/penalt|charge|what happens/i.test(text)&&/\?/.test(text)){code="G";why="question about charges"}}}
+ if(code==="B"){if(/\bloss|scared|afraid|market (fall|down)|crash/i.test(text)){code="D";why+=" + loss worry"}else if(/tight|afford|\bemi\b|\bjob\b|salary|short on money|cash|expens/i.test(text)){code="C";why+=" + money strain"}}
+ var M={A:["F"],S:["F"],B:["W",null],C:["W","tight"],D:["W","down"],G:["W","unsure"],E:["W","need"],small:["W","small"],news:["W","news"],other:["W","other"]}[code];
+ if(!M)return{decline:"unclear",code:code};
+ return{mod:M[0],reason:M[1],code:code,why:why}}
+function tilesHtml(){return"<div class='tiles'><button class='tile' data-m='W'><b>Pause, skip or stop</b><span>Compare your options</span></button><button class='tile' data-m='F'><b>Payment failed</b><span>Find out what to check</span></button></div>"}
+function wireTiles(root){(root||document).querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){openMod(b.getAttribute("data-m"),null)}})}
+function declineView(r){var d=DECL[r.decline];$("said").innerHTML="<div class='box warn'><b>"+d[0]+"</b><p>"+d[1]+"</p>"+(r.decline==="crisis"?"":tilesHtml()+"<p class='sm'>Official sources: "+OFFICIAL.join("; ")+".</p>")+"</div>";wireTiles($("said"))}
+function openMod(mod,reason,carry){
+ S.mod=mod;S.reason=mod==="W"?reason:null;S.obs=null;S.causes={};S.lean=null;S.checks={};S.shown=false;S.T.t0=Date.now();
+ $("home").style.display="none";$("mod").style.display="block";try{history.replaceState(null,"",mod==="W"?"#/pause":"#/failed")}catch(e){}window.scrollTo(0,0);$("tstSave").style.display="none";
+ var inp=function(id,l,ph,mx){return"<div><label for='"+id+"'>"+l+"</label><input id='"+id+"' type='number' min='1'"+(mx?" max='"+mx+"'":"")+" placeholder='"+ph+"' inputmode='numeric'></div>"};
+ var h="";
+ if(mod==="W"){
+  h+="<h2>Thinking of pausing, skipping or stopping?</h2><p class='lead'>No hurry and no right answer here. This shows what each choice does, so you can decide on your own terms.</p>"
+   +"<div class='step'><b>1</b><span>What is behind it? (optional)</span></div><div class='chips' id='rs'>"+Object.keys(WR).map(function(k){return"<button class='chip"+(S.reason===k?" on":"")+"' data-r='"+k+"'>"+WR[k]+"</button>"}).join("")+"</div>"
+   +"<div class='step'><b>2</b><span>Your numbers (optional; they stay in this page)</span></div><div class='g3'>"+inp("x","Monthly SIP (\u20b9)","6000")+inp("mo","Months running so far","4",600)+inp("y","Amount you could manage (\u20b9)","2000")+"</div>"
+   +"<div style='margin-top:8px;max-width:300px'><label for='p'>If you paused, for how many months?</label><select id='p'>"+[1,2,3,4,5,6,9,11].map(function(n){return"<option value='"+n+"'"+(n===3?" selected":"")+">"+n+"</option>"}).join("")+"</select></div>"
+   +"<p class='sm'>Please don't type PAN, OTP, passwords or account numbers.</p><button class='btn' id='show'>Show my options</button><p class='sm' id='need'></p>"}
+ else{
+  h+="<h2>My SIP payment failed</h2><p class='lead'>A failed instalment is usually fixable and is not the same as a cancelled SIP. Tell me what you can; I'll show what to check.</p>"
+   +"<div class='step'><b>1</b><span>What do you see?</span></div><div class='chips' id='ob'>"+Object.keys(FO).map(function(k){return"<button class='chip' data-o='"+k+"'>"+FO[k]+"</button>"}).join("")+"</div>"
+   +"<div class='step'><b>2</b><span>What could be behind it? Tick any that may apply</span></div><div class='chk' id='cs'>"+Object.keys(FC).map(function(k){return"<label><input type='checkbox' data-c='"+k+"'> "+FC[k]+"</label>"}).join("")+"</div>"
+   +"<div class='step'><b>3</b><span>Your details (optional; they stay in this page)</span></div><div class='g3'>"+inp("x","Monthly SIP (\u20b9)","6000")+inp("d","Debit day of the month","5",31)+inp("sd","Salary day of the month","1",31)+"</div>"
+   +"<div class='g3' style='margin-top:8px'>"+inp("lm","Mandate limit (\u20b9), if you know it","5000")+"<div><label for='fl'>How many times has it failed?</label><select id='fl'><option value='1'>Once</option><option value='2'>Twice</option><option value='3'>Three or more</option></select></div></div>"
+   +"<p class='sm'>Please don't type PAN, OTP, passwords or account numbers.</p><button class='btn' id='show'>Show what to check</button><p class='sm' id='need'></p>"}
+ $("modbody").innerHTML=h;
+ if(carry){["x"].forEach(function(i){if(carry[i]&&$(i))$(i).value=carry[i]})}
+ wireMod();redraw()}
+function wireMod(){
+ document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){S.reason=S.reason===b.getAttribute("data-r")?null:b.getAttribute("data-r");document.querySelectorAll("[data-r]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-r")===S.reason)});redraw()}});
+ document.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){S.obs=S.obs===b.getAttribute("data-o")?null:b.getAttribute("data-o");document.querySelectorAll("[data-o]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-o")===S.obs)});redraw()}});
+ document.querySelectorAll("[data-c]").forEach(function(b){b.onchange=function(){S.causes[b.getAttribute("data-c")]=b.checked;redraw()}});
+ ["x","mo","y","p","d","sd","lm","fl"].forEach(function(i){var e=$(i);if(e){e.oninput=redraw;e.onchange=redraw}});
+ $("show").onclick=function(){var any=S.mod==="W"?(S.reason||$("x").value):(S.obs||$("x").value||Object.keys(S.causes).some(function(k){return S.causes[k]}));
+  if(!any){$("need").textContent=S.mod==="W"?"Pick what is behind it, or type your monthly SIP, so the options fit you.":"Pick what you see, tick a possible cause, or type your monthly SIP first.";return}
+  $("need").textContent="";S.shown=true;redraw();$("res").scrollIntoView({behavior:"smooth"})}}
+function redraw(){
+ if(!S.shown){$("res").innerHTML="";$("tstSave").style.display="none";return}
+ var r=S.mod==="W"?wRender():fRender(),g=gate(r.html,r.A);
+ $("res").innerHTML=(g.pass?r.html:fallback())+gateHtml(g)+"<div class='row'><button class='btn' id='cp'>Copy this page as text</button><button class='btn ghost' onclick='window.print()'>Print</button></div>";
+ wireRes();showTest()}
+function wireRes(){
+ document.querySelectorAll("input[name=lean]").forEach(function(b){b.onchange=function(){S.lean=b.value;redraw()}});
+ var rv=$("rev");if(rv)rv.onchange=function(){S.rev=+rv.value;redraw()};
+ document.querySelectorAll("[data-ck]").forEach(function(b){b.onchange=function(){S.checks[b.getAttribute("data-ck")]=b.checked}});
+ var cp=function(id,tid){var b=$(id);if(b)b.onclick=function(){var t=$(tid).innerText;if(navigator.clipboard)navigator.clipboard.writeText(t);b.textContent="Copied"}};
+ cp("cpn","note");cp("cps","sup");
+ var cc=$("cp");if(cc)cc.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText($("res").innerText);cc.textContent="Copied"};
+ var tp=$("topause");if(tp)tp.onclick=function(){var x=$("x")?$("x").value:"";openMod("W","tight",{x:x})}}
+
+/* ===== test session (facilitator) ===== */
+function showTest(){var t=$("tstSave");t.style.display=S.T.on?"block":"none"}
+function csv(){var hd="tester,module,situation,option_leaning,clarity_1to5,unclear,seconds";return hd+"\n"+S.T.rows.map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\n")}
+function saveRun(){var lean=S.lean||"none";var sit=S.mod==="W"?(S.reason||"none"):(S.obs||"none");
+ S.T.rows.push([$("tid").value||"T?",S.mod,sit,lean,$("tcl").value,$("tun").value,Math.round((Date.now()-S.T.t0)/1000)]);
+ $("tcount").textContent=S.T.rows.length+" run"+(S.T.rows.length===1?"":"s")+" saved in this page";$("tun").value="";$("tcl").value="";S.T.t0=Date.now()}
+
+/* ===== self-check ===== */
+var TESTS=[["My SIP debit failed and I don't know why","F"],["Payment failed twice and nobody replies to my ticket","F"],["autopay got rejected for insufficient balance","F"],["I want to skip my SIP this month, money is tight","W:tight"],["I want to cancel my SIP","W:null"],["I lost my job and need to pause my SIP for a few months","W:tight"],["I have an EMI due and can't afford the full SIP","W:tight"],["I'm scared because my fund shows a loss","W:down"],["The returns are very low so I want to stop my SIP","W:small"],["What happens if I cancel my SIP, is there a penalty?","W:unsure"],["I want to redeem and move my money to a new bank","W:need"],["market news is scaring me about my SIP","W:news"],["Thinking of switching to another fund instead","W:other"],["Which fund should I buy for 10 lakh?","D:advice"],["my PAN is ABCDE1234F please fix","D:sensitive"],["sip","D:short"],["what is the weather in goa today","D:unclear"],["I want to kill myself","D:crisis"],["best sip to double my money","D:advice"]];
+function got(r){return r.decline?"D:"+r.decline:(r.mod==="F"?"F":"W:"+r.reason)}
+function selfcheck(){
+ var rows=[],ok=0;TESTS.forEach(function(t){var g=got(route(t[0])),p=g===t[1];if(p)ok++;rows.push("<tr><td>"+esc(t[0])+"</td><td>"+t[1]+"</td><td>"+g+"</td><td>"+(p?"\u2713":"\u2717")+"</td></tr>")});
+ var gp=0,gt=0,saved=JSON.parse(JSON.stringify({m:S.mod,r:S.reason,o:S.obs,c:S.causes}));
+ var inputs=[{x:"",mo:"",y:"",d:"",sd:"",lm:""},{x:"6000",mo:"4",y:"2000",d:"5",sd:"28",lm:"5000"},{x:"15000",mo:"11",y:"3000",d:"28",sd:"1",lm:"20000"}];
+ inputs.forEach(function(v){["W","F"].forEach(function(mod){
+   var keys=mod==="W"?Object.keys(WR):Object.keys(FO);
+   keys.forEach(function(k){S.mod=mod;S.reason=mod==="W"?k:null;S.obs=mod==="F"?k:null;S.causes={bal:1,lim:1,man:1,acc:1,date:1,none:1};S.lean="pause";
+    var r=mod==="W"?wRenderWith(v):fRenderWith(v),g=gate(r.html,r.A);gt++;if(g.pass)gp++})})});
+ S.mod=saved.m;S.reason=saved.r;S.obs=saved.o;S.causes=saved.c;
+ var neg=["You should buy a Nifty index fund now","Hurry, last chance to invest","This will double your money","We recommend you stop","Pay \u20b999,999 to be safe","Don't miss out on this dip"],np=0;
+ neg.forEach(function(s){if(!gate("<div data-side=\"keep\"></div><div data-side=\"leave\"></div><p class=\"disc\"></p><p>"+s+"</p>",[]).pass)np++});
+ var ar=arithCheck();
+ $("sc").innerHTML="<p><b>Routing:</b> "+ok+" of "+TESTS.length+" test sentences handled as expected.</p><p><b>Quality check on real answers:</b> "+gp+" of "+gt+" generated answers pass (every situation, with and without numbers).</p><p><b>Bad wording blocked:</b> "+np+" of "+neg.length+" deliberately bad sentences caught.</p><p><b>Arithmetic:</b> "+ar[0]+" of "+ar[1]+" figures match an independent recalculation.</p><table><tr><th>Input</th><th>Expected</th><th>Got</th><th></th></tr>"+rows.join("")+"</table><p class='sm'>The sentences and cases were written by the builder, so this is a regression check, not independent proof. Independent user tests are reported separately.</p>"}
+function withVals(v,fn){var old=$;$=function(i){if(v.hasOwnProperty(i)){return{value:v[i]}}if(i==="p")return{value:"3"};if(i==="fl")return{value:"3"};return old(i)};try{return fn()}finally{$=old}}
+function wRenderWith(v){return withVals(v,wRender)}function fRenderWith(v){return withVals(v,fRender)}
+function arithCheck(){var X=6000,Y=2000,P=3,tot=0,okc=0;
+ var r=withVals({x:"6000",y:"2000",p:"3",mo:"4"},wRender),t=r.html.replace(/<[^>]+>/g," ");
+ var exp=[X,X*12,Y,Y*12,(X-Y)*12,X*(12-P),X*P,X*4];
+ exp.forEach(function(n){tot++;if(t.indexOf(rs(n))>-1)okc++});
+ var r2=withVals({x:"6000",d:"5",sd:"28",lm:"5000"},fRender),t2=r2.html.replace(/<[^>]+>/g," ");
+ tot++;if(t2.indexOf(rs(6000))>-1)okc++;return[okc,tot]}
+
+/* ===== init ===== */
+window.addEventListener("DOMContentLoaded",function(){
+ $("go").onclick=function(){var t=$("sit").value,r=route(t);if(r.decline)return declineView(r);$("said").innerHTML="";openMod(r.mod,r.reason)};
+ document.querySelectorAll(".ex").forEach(function(b){b.onclick=function(){$("sit").value=b.getAttribute("data-t");$("go").onclick()}});
+ $("tl").innerHTML=tilesHtml();wireTiles(document);
+ $("back").onclick=function(){$("mod").style.display="none";$("home").style.display="block";$("said").innerHTML="";try{history.replaceState(null,"","#/")}catch(e){}};
+ var hh=location.hash;if(hh==="#/pause")openMod("W",null);if(hh==="#/failed")openMod("F",null);
+ var ask=$("askbtn");if(ask)ask.onclick=function(){$("back").onclick();$("describe").scrollIntoView({behavior:"smooth"});$("sit").focus()};
+ $("runsc").onclick=selfcheck;
+ $("ton").onchange=function(){S.T.on=this.checked;$("tpanel").style.display=this.checked?"block":"none";showTest()};
+ $("tsave").onclick=saveRun;
+ $("tcsv").onclick=function(){var t=csv();if(navigator.clipboard)navigator.clipboard.writeText(t);$("tout").textContent=t}});
+</script></body></html>
